@@ -29,6 +29,9 @@ pak::pak("yng-me/psgc")
 | [`psgc_info()`](https://yng-me.github.io/psgc/reference/psgc_info.md) | Metadata for one or more PSGC codes |
 | [`get_population()`](https://yng-me.github.io/psgc/reference/get_population.md) | Census population figures (long or wide) |
 | [`map_psgc()`](https://yng-me.github.io/psgc/reference/map_psgc.md) | Trace codes forward across releases |
+| [`pair_psgc()`](https://yng-me.github.io/psgc/reference/pair_psgc.md) | Join two releases side by side |
+| [`get_regions()`](https://yng-me.github.io/psgc/reference/get_areas.md), [`get_provinces()`](https://yng-me.github.io/psgc/reference/get_areas.md), [`get_hucs()`](https://yng-me.github.io/psgc/reference/get_areas.md), [`get_cities()`](https://yng-me.github.io/psgc/reference/get_areas.md), [`get_muns()`](https://yng-me.github.io/psgc/reference/get_areas.md), [`get_barangays()`](https://yng-me.github.io/psgc/reference/get_areas.md) | Codes and names of one kind of area, optionally within a parent area |
+| [`get_barmm_sga_muns()`](https://yng-me.github.io/psgc/reference/get_areas.md), [`get_barmm_sga_barangays()`](https://yng-me.github.io/psgc/reference/get_areas.md) | The same for the BARMM Special Geographic Area |
 
 Every function defaults to the latest release. Pass a `release` argument
 to work with older data.
@@ -68,6 +71,16 @@ get_psgc(geographic_level = "city_mun")
 
 # Multiple levels at once
 get_psgc(geographic_level = c("City", "Municipality"))
+```
+
+### List areas within a parent area
+
+``` r
+
+get_provinces(region = "01")
+get_muns(province = "0102800000")
+get_barangays(city_mun = "0102801000")
+get_regions(name_style = "short")
 ```
 
 ### Look up a specific code
@@ -130,6 +143,22 @@ map_psgc("0100000000", to = "Q4_2023")
 `mapping_type` tells you what changed: `"direct"` (unchanged),
 `"renumbered"`, `"split"`, or `"abolished"` (new code will be `NA`).
 
+### Join two releases
+
+``` r
+
+# Old and new codes, with the new name and level
+pair_psgc("Q1_2023", "Q3_2026")
+
+# Every column of both releases, with dplyr-style suffixes
+pair_psgc("Q1_2023", "Q3_2026", all_cols = TRUE, suffix = c("_from", "_to"))
+
+# Only what changed
+pair_psgc("Q1_2023", "Q3_2026", changes_only = TRUE)
+```
+
+Areas that exist only in the later release have `mapping_type` `"new"`.
+
 ## Geographic levels
 
 | Code | Aliases accepted | Description |
@@ -160,6 +189,15 @@ MIT © Bhas Abdulsamad
 
 ## All functions
 
+- [`get_regions()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  [`get_provinces()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  [`get_hucs()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  [`get_cities()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  [`get_muns()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  [`get_barangays()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  [`get_barmm_sga_muns()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  [`get_barmm_sga_barangays()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  : List areas of one kind
 - [`get_population()`](https://yng-me.github.io/psgc/reference/get_population.md)
   : Get population data for a specific release
 - [`get_psgc()`](https://yng-me.github.io/psgc/reference/get_psgc.md) :
@@ -172,6 +210,8 @@ MIT © Bhas Abdulsamad
   : List available PSGC releases
 - [`map_psgc()`](https://yng-me.github.io/psgc/reference/map_psgc.md) :
   Map PSGC codes to a target release
+- [`pair_psgc()`](https://yng-me.github.io/psgc/reference/pair_psgc.md)
+  : Join two PSGC releases by correspondence
 - [`psgc_info()`](https://yng-me.github.io/psgc/reference/psgc_info.md)
   : Get metadata for one or more PSGC codes
 

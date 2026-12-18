@@ -7,8 +7,8 @@
 <title>Getting started with psgc • psgc</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with psgc">
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">psgc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -211,9 +211,27 @@ does the same thing:</p>
 <span><span class="co">#&gt; [1] 1642</span></span></code></pre></div>
 </div>
 <div class="section level3">
+<h3 id="listing-areas-within-a-parent-area">Listing areas within a parent area<a class="anchor" aria-label="anchor" href="#listing-areas-within-a-parent-area"></a>
+</h3>
+<p>For a short table of codes and names, use <code><a href="../reference/get_areas.html">get_regions()</a></code>,
+<code><a href="../reference/get_areas.html">get_provinces()</a></code>, <code><a href="../reference/get_areas.html">get_hucs()</a></code>,
+<code><a href="../reference/get_areas.html">get_cities()</a></code>, <code><a href="../reference/get_areas.html">get_muns()</a></code> or
+<code><a href="../reference/get_areas.html">get_barangays()</a></code>. Most accept a parent area as a filter:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/get_areas.html">get_provinces</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"01"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    area_code    area_name</span></span>
+<span><span class="co">#&gt; 1 0102800000 Ilocos Norte</span></span>
+<span><span class="co">#&gt; 2 0102900000   Ilocos Sur</span></span>
+<span><span class="co">#&gt; 3 0103300000     La Union</span></span>
+<span><span class="co">#&gt; 4 0105500000   Pangasinan</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_areas.html">get_barangays</a></span><span class="op">(</span>city_mun <span class="op">=</span> <span class="st">"0102801000"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    area_code area_name</span></span>
+<span><span class="co">#&gt; 1 0102801001     Adams</span></span></code></pre></div>
+</div>
+<div class="section level3">
 <h3 id="using-a-specific-release">Using a specific release<a class="anchor" aria-label="anchor" href="#using-a-specific-release"></a>
 </h3>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ph_2023</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_psgc.html">get_psgc</a></span><span class="op">(</span><span class="st">"Q1_2023"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">ph_2023</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 43784</span></span></code></pre></div>
@@ -225,14 +243,14 @@ does the same thing:</p>
 </h2>
 <p>If you already have a PSGC code and want its details, use
 <code><a href="../reference/psgc_info.html">psgc_info()</a></code>.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psgc_info.html">psgc_info</a></span><span class="op">(</span><span class="st">"0100000000"</span><span class="op">)</span> <span class="co"># Region I</span></span>
 <span><span class="co">#&gt;    psgc_code                area_name correspondence_code geographic_level</span></span>
 <span><span class="co">#&gt; 1 0100000000 Region I (Ilocos Region)           010000000              Reg</span></span>
 <span><span class="co">#&gt;   old_name city_class income_classification urban_rural island_region release</span></span>
 <span><span class="co">#&gt; 1     &lt;NA&gt;       &lt;NA&gt;                  &lt;NA&gt;        &lt;NA&gt;             L Q3_2026</span></span></code></pre></div>
 <p>You can look up multiple codes at once:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psgc_info.html">psgc_info</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0100000000"</span>, <span class="st">"0102800000"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    psgc_code                area_name correspondence_code geographic_level</span></span>
 <span><span class="co">#&gt; 1 0100000000 Region I (Ilocos Region)           010000000              Reg</span></span>
@@ -243,7 +261,7 @@ does the same thing:</p>
 <p><strong>Short codes are accepted</strong> — the package pads the rest
 with trailing zeros, so you only need to provide enough digits to
 identify the area:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/psgc_info.html">psgc_info</a></span><span class="op">(</span><span class="st">"01"</span><span class="op">)</span>      <span class="co"># same as "0100000000" — Region I</span></span>
 <span><span class="co">#&gt;    psgc_code                area_name correspondence_code geographic_level</span></span>
 <span><span class="co">#&gt; 1 0100000000 Region I (Ilocos Region)           010000000              Reg</span></span>
@@ -261,7 +279,7 @@ identify the area:</p>
 </h2>
 <p><code><a href="../reference/get_population.html">get_population()</a></code> returns PSA census figures (2015, 2020,
 2024) for all geographic areas in a release.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_population.html">get_population</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pop</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    psgc_code year population</span></span>
@@ -276,7 +294,7 @@ identify the area:</p>
 </h3>
 <p>Set <code>details = TRUE</code> to include the area name and level
 alongside the numbers:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pop_detailed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_population.html">get_population</a></span><span class="op">(</span>details <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pop_detailed</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    psgc_code                area_name geographic_level year population</span></span>
@@ -291,7 +309,7 @@ alongside the numbers:</p>
 <h3 id="filter-by-geographic-level-1">Filter by geographic level<a class="anchor" aria-label="anchor" href="#filter-by-geographic-level-1"></a>
 </h3>
 <p>Same aliases as <code><a href="../reference/get_psgc.html">get_psgc()</a></code> work here too:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">region_pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_population.html">get_population</a></span><span class="op">(</span>geographic_level <span class="op">=</span> <span class="st">"Region"</span>, details <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">region_pop</span></span>
 <span><span class="co">#&gt;     psgc_code                                               area_name</span></span>
@@ -407,7 +425,7 @@ alongside the numbers:</p>
 <p>Set <code>wide = TRUE</code> to get each census year as its own
 column, making it easy to compare figures side by side or feed into a
 table or chart:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">region_pop_wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_population.html">get_population</a></span><span class="op">(</span></span>
 <span>  geographic_level <span class="op">=</span> <span class="st">"Region"</span>,</span>
 <span>  details          <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -461,7 +479,7 @@ than as a separate data frame), use
 <code>include_population_data = TRUE</code> in <code><a href="../reference/get_psgc.html">get_psgc()</a></code>.
 This adds a <code>population_data</code> list-column — each cell is a
 small data frame with <code>population</code> and <code>year</code>:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">regions_with_pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_psgc.html">get_psgc</a></span><span class="op">(</span></span>
 <span>  geographic_level       <span class="op">=</span> <span class="st">"Region"</span>,</span>
 <span>  include_population_data <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -482,11 +500,11 @@ small data frame with <code>population</code> and <code>year</code>:</p>
 <p>The PSA occasionally renumbers or abolishes areas between releases.
 <code><a href="../reference/map_psgc.html">map_psgc()</a></code> traces a code forward to any later release so
 you can keep longitudinal datasets consistent.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/map_psgc.html">map_psgc</a></span><span class="op">(</span><span class="st">"0100000000"</span><span class="op">)</span>  <span class="co"># forward to the latest release</span></span>
 <span><span class="co">#&gt;     old_code   new_code mapping_type from_release to_release</span></span>
 <span><span class="co">#&gt; 1 0100000000 0100000000       direct      Q1_2023    Q3_2026</span></span></code></pre></div>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/map_psgc.html">map_psgc</a></span><span class="op">(</span><span class="st">"0100000000"</span>, to <span class="op">=</span> <span class="st">"Q4_2023"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     old_code   new_code mapping_type from_release to_release</span></span>
 <span><span class="co">#&gt; 1 0100000000 0100000000       direct      Q1_2023    Q4_2023</span></span></code></pre></div>
@@ -520,6 +538,29 @@ code:</p>
 <p>This is especially useful when joining PSGC-coded survey data from
 different years — use <code><a href="../reference/map_psgc.html">map_psgc()</a></code> first to normalise all
 codes to a single release before merging.</p>
+<div class="section level3">
+<h3 id="joining-two-releases">Joining two releases<a class="anchor" aria-label="anchor" href="#joining-two-releases"></a>
+</h3>
+<p><code><a href="../reference/pair_psgc.html">pair_psgc()</a></code> puts two full releases side by side. By
+default it returns the old and new <code>psgc_code</code> with the new
+<code>area_name</code>, <code>geographic_level</code> and
+<code>mapping_type</code>; <code>all_cols = TRUE</code> returns every
+column of both releases. Columns from the earlier release end in
+<code>_old</code>; change this with <code>suffix</code>, as in
+<code>dplyr</code> joins. Areas with no known predecessor have the
+<code>mapping_type</code> <code>"new"</code>.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pair_psgc.html">pair_psgc</a></span><span class="op">(</span><span class="st">"Q2_2024"</span>, <span class="st">"Q3_2024"</span>, changes_only <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   psgc_code_old  psgc_code          area_name geographic_level mapping_type</span></span>
+<span><span class="co">#&gt; 1    1380100176 1380100189     Barangay 176-A              Bgy        split</span></span>
+<span><span class="co">#&gt; 2    1380100176 1380100190     Barangay 176-B              Bgy        split</span></span>
+<span><span class="co">#&gt; 3    1380100176 1380100191     Barangay 176-C              Bgy        split</span></span>
+<span><span class="co">#&gt; 4    1380100176 1380100192     Barangay 176-D              Bgy        split</span></span>
+<span><span class="co">#&gt; 5    1380100176 1380100193     Barangay 176-E              Bgy        split</span></span>
+<span><span class="co">#&gt; 6    1380100176 1380100194     Barangay 176-F              Bgy        split</span></span>
+<span><span class="co">#&gt; 7          &lt;NA&gt; 1206317017 Juan-Loreto Tamayo              Bgy          new</span></span>
+<span><span class="co">#&gt; 8          &lt;NA&gt; 1606801027        Guinhalinan              Bgy          new</span></span></code></pre></div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

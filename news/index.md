@@ -1,5 +1,46 @@
 # Changelog
 
+## psgc 0.2.1
+
+### New features
+
+- [`pair_psgc()`](https://yng-me.github.io/psgc/reference/pair_psgc.md)
+  joins two releases side by side, pairing each area with its
+  successor(s) and marking areas that are new or abolished. It returns a
+  compact set of columns by default (`all_cols = TRUE` for all), with
+  `dplyr`-style `suffix`es.
+- New shortcuts for listing one kind of area, optionally within a parent
+  area:
+  [`get_regions()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+  [`get_provinces()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+  [`get_hucs()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+  [`get_cities()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+  [`get_muns()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+  [`get_barangays()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+  [`get_barmm_sga_muns()`](https://yng-me.github.io/psgc/reference/get_areas.md)
+  and
+  [`get_barmm_sga_barangays()`](https://yng-me.github.io/psgc/reference/get_areas.md).
+
+### Performance
+
+- `get_psgc(include_population_data = TRUE)` is about 6 times faster for
+  all areas.
+
+### Bug fixes
+
+- [`map_psgc()`](https://yng-me.github.io/psgc/reference/map_psgc.md)
+  now follows areas that moved to another region, such as those now in
+  the Negros Island Region. 1,863 areas that were reported as
+  `"abolished"` are now `"renumbered"`.
+- [`map_psgc()`](https://yng-me.github.io/psgc/reference/map_psgc.md)
+  now returns every successor of Maguindanao, Muzon (City of San Jose
+  del Monte) and Barangay 176 (City of Caloocan), which were split.
+- Removed the Q2_2021 row for NCR’s First District, which had the same
+  code as the City of Manila. `get_psgc_wide("Q2_2021")` no longer lists
+  Manila’s 897 barangays twice.
+- `correspondence_code` is now `NA` instead of `"000000000"` for 50
+  areas in Q2_2026.
+
 ## psgc 0.2.0
 
 CRAN release: 2026-11-17

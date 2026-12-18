@@ -132,6 +132,30 @@ nrow(get_psgc(geographic_level = "city_mun"))
 #> [1] 1642
 ```
 
+### Listing areas within a parent area
+
+For a short table of codes and names, use
+[`get_regions()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+[`get_provinces()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+[`get_hucs()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+[`get_cities()`](https://yng-me.github.io/psgc/reference/get_areas.md),
+[`get_muns()`](https://yng-me.github.io/psgc/reference/get_areas.md) or
+[`get_barangays()`](https://yng-me.github.io/psgc/reference/get_areas.md).
+Most accept a parent area as a filter:
+
+``` r
+
+get_provinces(region = "01")
+#>    area_code    area_name
+#> 1 0102800000 Ilocos Norte
+#> 2 0102900000   Ilocos Sur
+#> 3 0103300000     La Union
+#> 4 0105500000   Pangasinan
+head(get_barangays(city_mun = "0102801000"))
+#>    area_code area_name
+#> 1 0102801001     Adams
+```
+
 ### Using a specific release
 
 ``` r
@@ -456,3 +480,27 @@ This is especially useful when joining PSGC-coded survey data from
 different years — use
 [`map_psgc()`](https://yng-me.github.io/psgc/reference/map_psgc.md)
 first to normalise all codes to a single release before merging.
+
+### Joining two releases
+
+[`pair_psgc()`](https://yng-me.github.io/psgc/reference/pair_psgc.md)
+puts two full releases side by side. By default it returns the old and
+new `psgc_code` with the new `area_name`, `geographic_level` and
+`mapping_type`; `all_cols = TRUE` returns every column of both releases.
+Columns from the earlier release end in `_old`; change this with
+`suffix`, as in `dplyr` joins. Areas with no known predecessor have the
+`mapping_type` `"new"`.
+
+``` r
+
+pair_psgc("Q2_2024", "Q3_2024", changes_only = TRUE)
+#>   psgc_code_old  psgc_code          area_name geographic_level mapping_type
+#> 1    1380100176 1380100189     Barangay 176-A              Bgy        split
+#> 2    1380100176 1380100190     Barangay 176-B              Bgy        split
+#> 3    1380100176 1380100191     Barangay 176-C              Bgy        split
+#> 4    1380100176 1380100192     Barangay 176-D              Bgy        split
+#> 5    1380100176 1380100193     Barangay 176-E              Bgy        split
+#> 6    1380100176 1380100194     Barangay 176-F              Bgy        split
+#> 7          <NA> 1206317017 Juan-Loreto Tamayo              Bgy          new
+#> 8          <NA> 1606801027        Guinhalinan              Bgy          new
+```
