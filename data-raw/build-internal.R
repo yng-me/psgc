@@ -67,7 +67,10 @@ load_release <- function(release) {
   df <- df[nzchar(df$psgc_code) & !is.na(df$psgc_code), ]
   # Q1_2023 lists the four NCR districts under the placeholder 0000000000.
   df <- df[!grepl("^0+$", df$psgc_code), ]
-  
+  # Q2_2021 gives the City of Manila and NCR's First District the same code.
+  dup <- df$psgc_code %in% df$psgc_code[duplicated(df$psgc_code)]
+  df <- df[!(dup & df$geographic_level %in% "Dist"), ]
+
   df$old_name <- ifelse(is.na(df$old_name) | !nzchar(df$old_name), NA_character_, df$old_name)
   df$city_class <- ifelse(is.na(df$city_class) | !nzchar(df$city_class), NA_character_, df$city_class)
   df$income_classification <- ifelse(is.na(df$income_classification) | !nzchar(df$income_classification) | df$income_classification == "-", NA_character_, df$income_classification)
@@ -76,6 +79,8 @@ load_release <- function(release) {
   if (m == 10L) {
     cc <- !is.na(df$correspondence_code)
     df$correspondence_code[cc] <- stringr::str_pad(df$correspondence_code[cc], width = 9, pad = "0")
+    # Q2_2026 writes 0 for "no correspondence code".
+    df$correspondence_code[grepl("^0+$", df$correspondence_code)] <- NA_character_
   }
   df$urban_rural <- ifelse(is.na(df$urban_rural) | !nzchar(df$urban_rural), NA_character_, df$urban_rural)
   df$island_region <- ifelse(is.na(df$island_region) | !nzchar(df$island_region), NA_character_, df$island_region)
@@ -191,6 +196,22 @@ build_pair_crosswalk <- function(old_df, new_df, from_release, to_release) {
   old_miss <- old_df[old_df$psgc_code %in% disappeared, ]
   new_app  <- new_df[new_df$psgc_code %in% appeared, ]
 
+  # Same correspondence code: the same area, even if it moved to another region.
+  k <- match(old_miss$correspondence_code, new_app$correspondence_code, incomparables = NA)
+  if (any(!is.na(k))) {
+    rows[["linked"]] <- data.frame(
+      from_release = from_release,
+      to_release   = to_release,
+      old_code     = old_miss$psgc_code[!is.na(k)],
+      new_code     = new_app$psgc_code[k[!is.na(k)]],
+      mapping_type = "renumbered",
+      stringsAsFactors = FALSE
+    )
+    old_miss <- old_miss[is.na(k), ]
+    new_app  <- new_app[-k[!is.na(k)], ]
+  }
+
+  # The rest are matched by name within the same parent.
   old_miss$norm_name <- normalize_name(old_miss$area_name)
   new_app$norm_name  <- normalize_name(new_app$area_name)
   old_miss$parent    <- parent_prefix(old_miss$psgc_code, old_miss$geographic_level)
@@ -294,7 +315,7 @@ rownames(psgc_crosswalk) <- NULL
 # ── Apply manual overrides ────────────────────────────────────────────────────
 
 overrides_file <- "data-raw/crosswalk-overrides.csv"
-overrides <- read.csv(overrides_file, stringsAsFactors = FALSE)
+overrides <- read.csv(overrides_file, colClasses = "character", na.strings = "")
 
 if (nrow(overrides) > 0) {
   message("Applying ", nrow(overrides), " manual overrides...")
@@ -305,6 +326,7 @@ if (nrow(overrides) > 0) {
 
   override_rows <- overrides[, c("old_code", "new_code", "mapping_type", "from_release", "to_release")]
   psgc_crosswalk <- rbind(psgc_crosswalk, override_rows)
+  rownames(psgc_crosswalk) <- NULL
 }
 
 message("Crosswalk rows: ", nrow(psgc_crosswalk))

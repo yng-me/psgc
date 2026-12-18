@@ -1,3 +1,18 @@
+# psgc 0.2.1
+
+## New features
+* `pair_psgc()` joins two releases side by side, pairing each area with its successor(s) and marking areas that are new or abolished. It returns a compact set of columns by default (`all_cols = TRUE` for all), with `dplyr`-style `suffix`es.
+* New shortcuts for listing one kind of area, optionally within a parent area: `get_regions()`, `get_provinces()`, `get_hucs()`, `get_cities()`, `get_muns()`, `get_barangays()`, `get_barmm_sga_muns()` and `get_barmm_sga_barangays()`.
+
+## Performance
+* `get_psgc(include_population_data = TRUE)` is about 6 times faster for all areas.
+
+## Bug fixes
+* `map_psgc()` now follows areas that moved to another region, such as those now in the Negros Island Region. 1,863 areas that were reported as `"abolished"` are now `"renumbered"`.
+* `map_psgc()` now returns every successor of Maguindanao, Muzon (City of San Jose del Monte) and Barangay 176 (City of Caloocan), which were split.
+* Removed the Q2_2021 row for NCR's First District, which had the same code as the City of Manila. `get_psgc_wide("Q2_2021")` no longer lists Manila's 897 barangays twice.
+* `correspondence_code` is now `NA` instead of `"000000000"` for 50 areas in Q2_2026.
+
 # psgc 0.2.0
 
 ## Bug fixes

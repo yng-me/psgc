@@ -95,6 +95,17 @@ There is also a convenient shorthand, `"city_mun"`, that does the same thing:
 nrow(get_psgc(geographic_level = "city_mun"))
 ```
 
+### Listing areas within a parent area
+
+For a short table of codes and names, use `get_regions()`, `get_provinces()`,
+`get_hucs()`, `get_cities()`, `get_muns()` or `get_barangays()`. Most accept a
+parent area as a filter:
+
+```{r areas}
+get_provinces(region = "01")
+head(get_barangays(city_mun = "0102801000"))
+```
+
 ### Using a specific release
 
 ```{r older-release}
@@ -215,3 +226,15 @@ The `mapping_type` column tells you what happened to the code:
 This is especially useful when joining PSGC-coded survey data from different
 years — use `map_psgc()` first to normalise all codes to a single release before
 merging.
+
+### Joining two releases
+
+`pair_psgc()` puts two full releases side by side. By default it returns the
+old and new `psgc_code` with the new `area_name`, `geographic_level` and
+`mapping_type`; `all_cols = TRUE` returns every column of both releases. Columns
+from the earlier release end in `_old`; change this with `suffix`, as in `dplyr`
+joins. Areas with no known predecessor have the `mapping_type` `"new"`.
+
+```{r correspondence}
+pair_psgc("Q2_2024", "Q3_2024", changes_only = TRUE)
+```

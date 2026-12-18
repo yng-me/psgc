@@ -41,11 +41,13 @@ get_psgc <- function(release = latest_release(), geographic_level = NULL, includ
     pop <- psgc_population[[release]]
     empty <- data.frame(population = integer(0), year = integer(0))
     # A release without population still gets the column, so the shape is stable.
+    pop <- pop[pop$psgc_code %in% df$psgc_code, ]
     pop_split <- if (is.null(pop)) list() else split(pop[, c("population", "year")], pop$psgc_code)
-    df$population_data <- lapply(df$psgc_code, function(code) {
-      res <- pop_split[[code]]
+    # match() once: looking up each code by name scans the whole list every time.
+    df$population_data <- lapply(pop_split[match(df$psgc_code, names(pop_split))], function(res) {
       if (is.null(res)) empty else { rownames(res) <- NULL; res }
     })
+    names(df$population_data) <- NULL
   }
   df
 }
