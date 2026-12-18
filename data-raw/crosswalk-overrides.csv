@@ -1,1 +1,13 @@
 old_code,new_code,mapping_type,from_release,to_release,notes
+1380100176,1380100189,split,Q2_2024,Q3_2024,Barangay 176 divided into 176-A to 176-F (old_name in Q3_2024)
+1380100176,1380100190,split,Q2_2024,Q3_2024,Barangay 176 divided into 176-A to 176-F (old_name in Q3_2024)
+1380100176,1380100191,split,Q2_2024,Q3_2024,Barangay 176 divided into 176-A to 176-F (old_name in Q3_2024)
+1380100176,1380100192,split,Q2_2024,Q3_2024,Barangay 176 divided into 176-A to 176-F (old_name in Q3_2024)
+1380100176,1380100193,split,Q2_2024,Q3_2024,Barangay 176 divided into 176-A to 176-F (old_name in Q3_2024)
+1380100176,1380100194,split,Q2_2024,Q3_2024,Barangay 176 divided into 176-A to 176-F (old_name in Q3_2024)
+153800000,1908700000,split,Q2_2021,Q1_2023,Maguindanao divided into del Norte and del Sur
+153800000,1908800000,split,Q2_2021,Q1_2023,Maguindanao divided into del Norte and del Sur
+031420007,0301420007,split,Q2_2021,Q1_2023,"Muzon divided into Proper, East, South and West (old_name in Q1_2023)"
+031420007,0301420060,split,Q2_2021,Q1_2023,"Muzon divided into Proper, East, South and West (old_name in Q1_2023)"
+031420007,0301420061,split,Q2_2021,Q1_2023,"Muzon divided into Proper, East, South and West (old_name in Q1_2023)"
+031420007,0301420062,split,Q2_2021,Q1_2023,"Muzon divided into Proper, East, South and West (old_name in Q1_2023)"

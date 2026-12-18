@@ -136,3 +136,20 @@ test_that("map_psgc() errors on an unknown from release", {
 test_that("map_psgc() errors when a code is not in the given from release", {
   expect_error(map_psgc("0102800000", from = "Q2_2021"), "not found")
 })
+
+test_that("areas that moved to another region are followed", {
+  bago <- map_psgc("0604502000", from = "Q1_2023")
+  expect_equal(bago$new_code, "1804502000")
+  expect_equal(bago$mapping_type, "renumbered")
+})
+
+test_that("known splits return every successor", {
+  expect_equal(map_psgc("153800000")$new_code, c("1908700000", "1908800000"))
+  expect_equal(nrow(map_psgc("031420007")), 4)
+  expect_equal(nrow(map_psgc("1380100176", from = "Q1_2023")), 6)
+  expect_true(all(map_psgc("1380100176", from = "Q1_2023")$mapping_type == "split"))
+})
+
+test_that("codes are unique within every release", {
+  for (rel in list_releases()) expect_false(anyDuplicated(get_psgc(rel)$psgc_code) > 0)
+})

@@ -30,6 +30,9 @@ pak::pak("yng-me/psgc")
 | `psgc_info()` | Metadata for one or more PSGC codes |
 | `get_population()` | Census population figures (long or wide) |
 | `map_psgc()` | Trace codes forward across releases |
+| `pair_psgc()` | Join two releases side by side |
+| `get_regions()`, `get_provinces()`, `get_hucs()`, `get_cities()`, `get_muns()`, `get_barangays()` | Codes and names of one kind of area, optionally within a parent area |
+| `get_barmm_sga_muns()`, `get_barmm_sga_barangays()` | The same for the BARMM Special Geographic Area |
 
 Every function defaults to the latest release. Pass a `release` argument to work with older data.
 
@@ -66,6 +69,15 @@ get_psgc(geographic_level = "city_mun")
 
 # Multiple levels at once
 get_psgc(geographic_level = c("City", "Municipality"))
+```
+
+### List areas within a parent area
+
+```r
+get_provinces(region = "01")
+get_muns(province = "0102800000")
+get_barangays(city_mun = "0102801000")
+get_regions(name_style = "short")
 ```
 
 ### Look up a specific code
@@ -122,6 +134,21 @@ map_psgc("0100000000", to = "Q4_2023")
 ```
 
 `mapping_type` tells you what changed: `"direct"` (unchanged), `"renumbered"`, `"split"`, or `"abolished"` (new code will be `NA`).
+
+### Join two releases
+
+```r
+# Old and new codes, with the new name and level
+pair_psgc("Q1_2023", "Q3_2026")
+
+# Every column of both releases, with dplyr-style suffixes
+pair_psgc("Q1_2023", "Q3_2026", all_cols = TRUE, suffix = c("_from", "_to"))
+
+# Only what changed
+pair_psgc("Q1_2023", "Q3_2026", changes_only = TRUE)
+```
+
+Areas that exist only in the later release have `mapping_type` `"new"`.
 
 ## Geographic levels
 
